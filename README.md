@@ -4,7 +4,14 @@ This project uses **real patients**: handwriting measurements from 174 people, 8
 
 It is a student research project. It is not a clinical tool and must not be used to judge anyone's health.
 
-## Main finding
+## The short version
+
+- **Speed alone goes a long way.** One number, average time per task, reaches an AUC of 0.91. All 450 measurements reach 0.96. (0.5 is guessing, 1 is perfect.)
+- **Speed is not needed.** A model that cannot see how fast someone writes does just as well: AUC 0.96, 88% accuracy.
+- **It cannot tell Alzheimer's from Parkinson's yet.** A small model taught Alzheimer's also flagged 74% of 61 people with Parkinson's.
+- **It does not reach 95%**, except on the 76% of people it feels sure about, where it is right 94.7% of the time.
+
+## How far does a stopwatch get?
 
 **One number, how long people take on average, gets most of the way to a model with 450 measurements.**
 
@@ -59,7 +66,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 
 ## Limits
 
-- 174 people from one study, measured on one kind of tablet. Nothing here has been checked on a second group.
+- The main results come from 174 people in one study, on one kind of tablet. No second group of Alzheimer's patients has been tested. The Parkinson's comparison is rough, because it joins two studies.
 - About half of this group has Alzheimer's. In the general public the share is far lower, so the accuracy would not carry over.
 - Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but Parkinson's patients are still easily confused with Alzheimer's patients.
 - Model settings were fixed after a first look at the data, so small differences between models mean little.
@@ -74,130 +81,25 @@ python src/parkinson_check.py # about 2 minutes
 pytest -q
 ```
 
----
+| File | What it does |
+|---|---|
+| `src/handwriting.py` | stopwatch against the full models |
+| `src/lookalikes.py` | the speed-free model, same-speed pairs, "not sure" answers |
+| `src/parkinson_check.py` | real Parkinson's patients |
+| `data/` | the datasets, each with a page on its source and licence |
+| `results/` | every number and figure on this page |
 
-# Where this project started: a dataset that was not real
+## Where this project started
 
-The first version trained on a popular Kaggle file. Its own page says the data is synthetic. Checking that file closely led to a second finding, and to dropping it as a source of medical claims.
+The first version trained on a popular Kaggle file whose own page says the data is synthetic. Checking it showed that [the diagnosis label follows one short rule](LABEL_AUDIT.md): two or more warning signs plus an MMSE below 24 reproduces 95.6% of held-out labels. Models that score around 95% on that file are rediscovering the rule, not learning about Alzheimer's. I moved to real patients after that.
 
-**The diagnosis label follows one short rule.** Two or more warning signs plus an MMSE below 24 reproduces 95.6% of held-out labels, slightly more than a random forest using all 32 columns (94.9%). Models that score around 95% on it are rediscovering that rule, not learning about Alzheimer's.
-
-![The label switches on at two signs plus a low MMSE](results/label_audit.png)
-
-Full write-up: [LABEL_AUDIT.md](LABEL_AUDIT.md). The rest of this page describes that older pipeline.
-
-## What the older pipeline does
-
-- Loads a CSV of 2,149 synthetic patient-like rows
-- Validates the expected columns
-- Runs exploratory plots
-- Splits the data into train / validation / test sets
-- Trains logistic regression and a random forest
-- Reports accuracy, F1, ROC-AUC, cross-validation, and bootstrap confidence intervals
-- Runs a feature-set ablation so the accuracy number can be interpreted honestly
-- Audits the label itself and recovers the rule behind it
-- Saves plots and metrics under `results/`
-
-## The synthetic dataset
-
-The training file is adapted from:
-
-- **Source:** [Alzheimer's Disease Dataset](https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset) by Rabie El Kharoua
-- **File:** `alzheimers_disease_data.csv`
-- **License:** CC BY 4.0
-- **Important:** the Kaggle data card states that this dataset was **synthetically generated for educational use** and may not reflect real-world data
-
-The label is:
-
-- `diagnosis = 0`: No Alzheimer's
-- `diagnosis = 1`: Alzheimer's
-
-This is **not** cognitively normal vs early MCI, and the file does **not** contain ADNI records or blood-brain barrier biomarkers such as plasma NfL, GFAP, albumin ratio, IL-6, TNF-α, CRP, or APOE4.
-
-See [YOUR_DATA_GUIDE.md](YOUR_DATA_GUIDE.md) and [DATA_REQUIREMENTS.md](DATA_REQUIREMENTS.md).
-
-## Project structure
-
-```
-.
-├── data/
-│   ├── placeholder_schema.csv
-│   └── alzheimers_disease_data_adapted.csv
-├── scripts/
-│   └── adapt_alzheimers_disease_data.py
-├── src/
-│   ├── validate_schema.py
-│   ├── eda.py
-│   ├── preprocess.py
-│   ├── train.py
-│   ├── evaluate.py
-│   ├── ablation.py
-│   ├── handwriting.py
-│   ├── lookalikes.py
-│   ├── parkinson_check.py
-│   ├── label_audit.py
-│   └── explain.py
-├── tests/
-├── results/
-├── main.py
-├── LOOKALIKES.md
-├── LABEL_AUDIT.md
-├── RESULTS.md
-├── RESEARCH_MODE.md
-├── NEXT_STEPS.md
-└── README.md
-```
-
-## Setup
-
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-## Run
-
-```bash
-python main.py --data-path data/alzheimers_disease_data_adapted.csv --research
-```
-
-If Matplotlib cannot write its config directory:
-
-```bash
-export MPLCONFIGDIR="$(pwd)/.mplconfig"
-python main.py --data-path data/alzheimers_disease_data_adapted.csv --research
-```
-
-Label audit and tests:
-
-```bash
-python src/label_audit.py
-pytest -q
-```
-
-## How to read the current results
-
-A high score on this file does **not** mean the model can detect Alzheimer's in real patients.
-
-On the current synthetic data, the useful signal is concentrated in cognitive and functional columns such as `FunctionalAssessment`, `ADL`, `MMSE`, and `MemoryComplaints`. Demographic, lifestyle, history, and lab columns perform near chance when used alone. The ablation output in `results/ablation_metrics.csv` is there to make that visible.
-
-Current numbers and interpretation are in [RESULTS.md](RESULTS.md).
-
-## Limitations of the synthetic pipeline
-
-- The dataset is synthetic and educational, not a real clinical cohort
-- Some rows are clinically implausible, including diastolic blood pressure higher than systolic blood pressure
-- Cognitive and functional scores are closely tied to the diagnosis label
-- There is no external validation set
-- Hyperparameters are defaults; this is still in progress
-- Results must not be used for diagnosis, screening, or patient care
+The old code still runs. [SYNTHETIC_PIPELINE.md](SYNTHETIC_PIPELINE.md) describes it.
 
 ## What I am working on next
 
 1. Get the raw pen paths for DARWIN and check whether people with Alzheimer's wobble like people with Parkinson's
 2. Find a study that recorded both diseases on the same tablet
-3. See [LOOKALIKES.md](LOOKALIKES.md) and [NEXT_STEPS.md](NEXT_STEPS.md)
+3. More in [NEXT_STEPS.md](NEXT_STEPS.md)
 
 ## Data credits
 
@@ -207,4 +109,4 @@ Current numbers and interpretation are in [RESULTS.md](RESULTS.md).
 
 ## Disclaimer
 
-This repository is for education and portfolio demonstration only. It is not intended for clinical diagnosis or medical decision-making.
+This repository is for education only. It is not intended for clinical diagnosis or medical decision-making.

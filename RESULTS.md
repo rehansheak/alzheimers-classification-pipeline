@@ -1,6 +1,7 @@
-# Current Results
+# Results on the synthetic dataset
 
-**Status:** actively working on this project  
+These are the **older** results, from a file that is not real patient data. For the current results on real patients see the [README](README.md) and [LOOKALIKES.md](LOOKALIKES.md).
+
 **Data:** synthetic Kaggle Alzheimer's dataset, 2,149 rows  
 **Task:** predict `diagnosis` (`0` = No Alzheimer's, `1` = Alzheimer's)  
 **Split:** stratified train / validation / test, seed 42  

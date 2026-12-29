@@ -1,36 +1,19 @@
-# Next Steps
+# Next steps
 
-This project is **actively in progress**.
+## Done
 
-## Already in place
+- Moved from a synthetic Kaggle file to real patients (DARWIN)
+- One-number stopwatch baseline that any model has to beat
+- Speed-free model, tested on slow writers and on same-speed pairs
+- Rough comparison with 61 real Parkinson's patients
 
-- Schema checks for the current CSV
-- Preprocessing, train/validation/test split
-- Logistic regression and random forest
-- Cross-validation, bootstrap confidence intervals
-- Feature importance plots
-- Feature-set ablation
-- Label audit with tests
+## Next, in order
 
-## Current priorities
+1. **Get DARWIN's raw pen paths** and measure wobble on the circle tasks (4 and 5). If people with Alzheimer's do not wobble, wobble could tell the two diseases apart.
+2. **Find one study that recorded both diseases on the same tablet.** Joining two studies, as this project does now, can only give a rough answer.
+3. **Test on a second group of Alzheimer's patients.** Every main result here comes from one study of 174 people.
+4. **Look at who the model gets wrong**, not just how many.
 
-0. Ask the dataset author on Kaggle whether the recovered rule matches how labels were generated
-1. Keep every public description aligned with the synthetic dataset and the actual label
-2. Add a small command-line demo that scores one row from the same schema
-3. Add error analysis: which kinds of rows the model misses
-4. Tune models only after the evaluation story is clear
-5. If real, approved patient-level data becomes available later, treat that as a new task and retrain from scratch
+## What would count as success
 
-## Not done yet
-
-- Real clinical or ADNI data
-- External validation
-- A user interface
-- Clinical validation of any kind
-
-## Success criteria for the current stage
-
-- The repo can be opened by someone else without being misled
-- The pipeline runs from a clean setup
-- Results include both headline metrics and the ablation check
-- Limitations are written next to the numbers
+A model that tells Alzheimer's from Parkinson's, on people from a study it has never seen, with the uncertainty shown beside the number. [LOOKALIKES.md](LOOKALIKES.md) explains why 95% on 1,000 people is not something this data can show.
