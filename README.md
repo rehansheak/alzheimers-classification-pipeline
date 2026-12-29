@@ -22,6 +22,20 @@ It is a student research project. It is not a clinical tool and must not be used
 - The full model does beat the stopwatch, by 0.06 in AUC (95% interval 0.03 to 0.09).
 - Removing every timing column barely hurts, so the pen movements carry information too. Slowness is a shortcut, not the only signal.
 
+## But what if someone is just a slow writer?
+
+Older people, people with sore hands and people with Parkinson's all write slowly too. So I built a second model that **cannot see how fast someone writes**. It rescales every person to their own tempo and looks only at the pattern that is left: which tasks cost them extra time, how big they write, how hard they press.
+
+![Three models tested at equal speed and on altered healthy writers](results/lookalikes.png)
+
+- **It is just as good:** AUC 0.96 and 88% accuracy, the same as using everything.
+- **Slowing a healthy person down no longer fools it.** Made 50% slower on the computer, 95% of healthy people were flagged by the full model and 10% by this one.
+- **It is not solved.** Among 32 pairs of patients and healthy people who write at the same speed, it drops to an AUC of 0.75. It is also more easily fooled by people who write large.
+- **Shape matters.** Size and shape alone, with no timing at all, reach an AUC of 0.93.
+- **95% is not reached for everyone, and 174 people could not prove it.** If the model may say "not sure", it answers for 76% of people and is right 94.7% of the time (91% to 98%).
+
+[LOOKALIKES.md](LOOKALIKES.md) has the full results, what other papers found about Parkinson's and Lewy body disease, and which datasets would settle it.
+
 ## Why the way you test matters
 
 With 450 columns and 174 people, some columns will match the diagnosis by luck. If you pick the best 20 columns using everyone, and only then split into training and test sets, the test is no longer fair.
@@ -41,7 +55,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 
 - 174 people from one study, measured on one kind of tablet. Nothing here has been checked on a second group.
 - About half of this group has Alzheimer's. In the general public the share is far lower, so the accuracy would not carry over.
-- Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet.
+- Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but it has only been tested on simulated slow writers, not on real patients with other diseases.
 - Model settings were fixed after a first look at the data, so small differences between models mean little.
 
 ## Run it
@@ -49,6 +63,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 ```bash
 pip install -r requirements.txt
 python src/handwriting.py     # about 2 minutes
+python src/lookalikes.py      # about 10 minutes
 pytest -q
 ```
 
@@ -110,11 +125,14 @@ See [YOUR_DATA_GUIDE.md](YOUR_DATA_GUIDE.md) and [DATA_REQUIREMENTS.md](DATA_REQ
 │   ├── train.py
 │   ├── evaluate.py
 │   ├── ablation.py
+│   ├── handwriting.py
+│   ├── lookalikes.py
 │   ├── label_audit.py
 │   └── explain.py
 ├── tests/
 ├── results/
 ├── main.py
+├── LOOKALIKES.md
 ├── LABEL_AUDIT.md
 ├── RESULTS.md
 ├── RESEARCH_MODE.md
@@ -169,15 +187,9 @@ Current numbers and interpretation are in [RESULTS.md](RESULTS.md).
 
 ## What I am working on next
 
-1. Test the stopwatch baseline on a second group of real people
-2. Ask which few tasks are worth keeping, with the choice made inside each fold
-3. See [NEXT_STEPS.md](NEXT_STEPS.md)
-
-## Resume-safe description
-
-> Built and tested models on handwriting data from 174 real participants (89 with Alzheimer's) using repeated cross-validation, and showed that a single timing measure reaches an AUC of 0.91 against 0.96 for a 450-feature random forest.
->
-> Audited a public synthetic Alzheimer's dataset and recovered the rule behind its labels: a five-column rule matched 95.6% of held-out rows, versus 94.9% for a random forest on all 32 columns. Built the supporting Python pipeline with cross-validation, ablation, bootstrap intervals, and tests.
+1. Run the speed-free model on real Parkinson's patients and count how many it calls Alzheimer's
+2. Get the raw pen paths for DARWIN and measure curves directly
+3. See [LOOKALIKES.md](LOOKALIKES.md) and [NEXT_STEPS.md](NEXT_STEPS.md)
 
 ## Disclaimer
 

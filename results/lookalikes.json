@@ -1,0 +1,238 @@
+{
+  "models": {
+    "stopwatch": {
+      "auc": 0.9066490416391275,
+      "auc_low": 0.8625648197875643,
+      "auc_high": 0.9451886115892141,
+      "accuracy": 0.8172413793103448
+    },
+    "all measurements": {
+      "auc": 0.964256444150694,
+      "auc_low": 0.9417216746316208,
+      "auc_high": 0.984281072821385,
+      "accuracy": 0.8816091954022989
+    },
+    "speed-free": {
+      "auc": 0.956179775280899,
+      "auc_low": 0.9302843915343915,
+      "auc_high": 0.9797767589191395,
+      "accuracy": 0.8781609195402298
+    }
+  },
+  "speed_free_minus_stopwatch_auc": [
+    0.050139309816183454,
+    0.024205629635920982,
+    0.08043109718802477
+  ],
+  "same_speed": {
+    "pairs": 32,
+    "stopwatch": {
+      "auc": 0.4951171875,
+      "low": 0.4658203125,
+      "high": 0.517578125
+    },
+    "all measurements": {
+      "auc": 0.7880859375,
+      "low": 0.6591552734375,
+      "high": 0.888671875
+    },
+    "speed-free": {
+      "auc": 0.75,
+      "low": 0.65234375,
+      "high": 0.8486328125
+    }
+  },
+  "false_alarms_among_85_healthy": {
+    "stopwatch": {
+      "unchanged": 0.15529411764705883,
+      "25% slower": 0.5058823529411764,
+      "50% slower": 0.7388235294117647,
+      "twice as slow": 0.9741176470588235,
+      "older writer (25% slower, 15% fainter)": 0.5058823529411764,
+      "Parkinson-like (30% slower, 20% smaller)": 0.5152941176470588,
+      "writes 30% larger": 0.15529411764705883,
+      "presses 30% lighter": 0.15529411764705883
+    },
+    "all measurements": {
+      "unchanged": 0.12,
+      "25% slower": 0.6011764705882353,
+      "50% slower": 0.9458823529411765,
+      "twice as slow": 1.0,
+      "older writer (25% slower, 15% fainter)": 0.7576470588235295,
+      "Parkinson-like (30% slower, 20% smaller)": 0.9058823529411765,
+      "writes 30% larger": 0.15764705882352942,
+      "presses 30% lighter": 0.3458823529411765
+    },
+    "speed-free": {
+      "unchanged": 0.0988235294117647,
+      "25% slower": 0.0988235294117647,
+      "50% slower": 0.0988235294117647,
+      "twice as slow": 0.0988235294117647,
+      "older writer (25% slower, 15% fainter)": 0.17529411764705882,
+      "Parkinson-like (30% slower, 20% smaller)": 0.04,
+      "writes 30% larger": 0.3423529411764706,
+      "presses 30% lighter": 0.30941176470588233
+    }
+  },
+  "families": {
+    "time": {
+      "columns": 75,
+      "raw_auc": 0.9656047587574357,
+      "speed_free_auc": 0.9520687376074026
+    },
+    "speed and smoothness": {
+      "columns": 150,
+      "raw_auc": 0.9117779246530071,
+      "speed_free_auc": 0.9163780568407137
+    },
+    "tremor": {
+      "columns": 75,
+      "raw_auc": 0.9184137475214804,
+      "speed_free_auc": 0.9122273628552545
+    },
+    "size and shape": {
+      "columns": 75,
+      "raw_auc": 0.9268737607402512,
+      "speed_free_auc": 0.9268737607402512
+    },
+    "pressure": {
+      "columns": 50,
+      "raw_auc": 0.9231460674157305,
+      "speed_free_auc": 0.9231460674157305
+    },
+    "pen lifts": {
+      "columns": 25,
+      "raw_auc": 0.937475214805023,
+      "speed_free_auc": 0.937475214805023
+    }
+  },
+  "not_sure": {
+    "answered": 0.7586206896551724,
+    "accuracy_when_answered": 0.946969696969697,
+    "low": 0.912571729513767,
+    "high": 0.9777794754265342,
+    "accuracy_if_forced_to_answer_everyone": 0.8781609195402299
+  },
+  "fewer_tasks": {
+    "1": {
+      "auc": 0.8169200264375412,
+      "accuracy": 0.7490421455938697,
+      "most_picked_tasks_and_share_of_folds": [
+        [
+          19,
+          0.4
+        ],
+        [
+          23,
+          0.4
+        ],
+        [
+          17,
+          0.2
+        ]
+      ]
+    },
+    "3": {
+      "auc": 0.9005067195417493,
+      "accuracy": 0.8256704980842912,
+      "most_picked_tasks_and_share_of_folds": [
+        [
+          23,
+          0.93
+        ],
+        [
+          19,
+          0.87
+        ],
+        [
+          17,
+          0.53
+        ],
+        [
+          22,
+          0.2
+        ],
+        [
+          20,
+          0.13
+        ],
+        [
+          25,
+          0.13
+        ]
+      ]
+    },
+    "5": {
+      "auc": 0.9172064331350517,
+      "accuracy": 0.842911877394636,
+      "most_picked_tasks_and_share_of_folds": [
+        [
+          23,
+          1.0
+        ],
+        [
+          17,
+          0.87
+        ],
+        [
+          19,
+          0.87
+        ],
+        [
+          7,
+          0.47
+        ],
+        [
+          22,
+          0.47
+        ],
+        [
+          20,
+          0.33
+        ]
+      ]
+    },
+    "10": {
+      "auc": 0.9354042740691783,
+      "accuracy": 0.8544061302681992,
+      "most_picked_tasks_and_share_of_folds": [
+        [
+          19,
+          1.0
+        ],
+        [
+          23,
+          1.0
+        ],
+        [
+          17,
+          0.93
+        ],
+        [
+          22,
+          0.87
+        ],
+        [
+          7,
+          0.73
+        ],
+        [
+          25,
+          0.67
+        ]
+      ]
+    }
+  },
+  "proof": {
+    "174": {
+      "correct_needed": 171,
+      "share": 0.9827586206896551
+    },
+    "1000": {
+      "correct_needed": 964,
+      "share": 0.964
+    },
+    "alarms that are right when 1 in 9 is ill": 0.7037037037037036,
+    "alarms that are right when 1 in 50 is ill": 0.2794117647058823
+  }
+}
