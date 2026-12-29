@@ -34,6 +34,12 @@ Older people, people with sore hands and people with Parkinson's all write slowl
 - **Shape matters.** Size and shape alone, with no timing at all, reach an AUC of 0.93.
 - **95% is not reached for everyone, and 174 people could not prove it.** If the model may say "not sure", it answers for 76% of people and is right 94.7% of the time (91% to 98%).
 
+### Tested on real Parkinson's patients
+
+![How each measurement shifts in Alzheimer's and Parkinson's](results/parkinson_check.png)
+
+A small model taught Alzheimer's from circle tracing calls **74% of 61 people with Parkinson's "Alzheimer's"**, about as often as it flags real Alzheimer's patients (69%). Both diseases make people press more lightly and less evenly. This is a rough comparison across two studies with only 15 healthy spiral drawers, but the warning is clear: **these signs show that something is wrong, not which disease it is.** The best lead for telling them apart is how much the drawn line wobbles.
+
 [LOOKALIKES.md](LOOKALIKES.md) has the full results, what other papers found about Parkinson's and Lewy body disease, and which datasets would settle it.
 
 ## Why the way you test matters
@@ -55,7 +61,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 
 - 174 people from one study, measured on one kind of tablet. Nothing here has been checked on a second group.
 - About half of this group has Alzheimer's. In the general public the share is far lower, so the accuracy would not carry over.
-- Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but it has only been tested on simulated slow writers, not on real patients with other diseases.
+- Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but Parkinson's patients are still easily confused with Alzheimer's patients.
 - Model settings were fixed after a first look at the data, so small differences between models mean little.
 
 ## Run it
@@ -64,6 +70,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 pip install -r requirements.txt
 python src/handwriting.py     # about 2 minutes
 python src/lookalikes.py      # about 10 minutes
+python src/parkinson_check.py # about 2 minutes
 pytest -q
 ```
 
@@ -127,6 +134,7 @@ See [YOUR_DATA_GUIDE.md](YOUR_DATA_GUIDE.md) and [DATA_REQUIREMENTS.md](DATA_REQ
 │   ├── ablation.py
 │   ├── handwriting.py
 │   ├── lookalikes.py
+│   ├── parkinson_check.py
 │   ├── label_audit.py
 │   └── explain.py
 ├── tests/
@@ -187,9 +195,15 @@ Current numbers and interpretation are in [RESULTS.md](RESULTS.md).
 
 ## What I am working on next
 
-1. Run the speed-free model on real Parkinson's patients and count how many it calls Alzheimer's
-2. Get the raw pen paths for DARWIN and measure curves directly
+1. Get the raw pen paths for DARWIN and check whether people with Alzheimer's wobble like people with Parkinson's
+2. Find a study that recorded both diseases on the same tablet
 3. See [LOOKALIKES.md](LOOKALIKES.md) and [NEXT_STEPS.md](NEXT_STEPS.md)
+
+## Data credits
+
+- **DARWIN handwriting:** N. D. Cilia, G. De Gregorio, C. De Stefano, F. Fontanella, A. Marcelli, A. Parziale (2022), [paper](https://doi.org/10.1016/j.engappai.2022.104822), CC BY 4.0. [Details](data/DARWIN_SOURCE.md)
+- **Parkinson's spiral drawings:** M. Isenkul, B. Sakar and colleagues (2013), UCI Machine Learning Repository, [doi 10.24432/C5Q01S](https://doi.org/10.24432/C5Q01S), CC BY 4.0. [Details and papers to cite](data/PARKINSON_SOURCE.md)
+- **Synthetic Alzheimer's table:** Rabie El Kharoua, [Kaggle](https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset), CC BY 4.0
 
 ## Disclaimer
 

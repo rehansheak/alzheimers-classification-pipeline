@@ -2,9 +2,11 @@
 
 Slow writing is not Alzheimer's. Age, sore hands, poor eyesight, Parkinson's disease or just being a careful writer can all cause it. This page covers three things: what I tested, what other people have already found, and what it would take to reach 95% on 1,000 real patients.
 
-Run it with `python src/lookalikes.py`. All numbers are in [results/lookalikes.json](results/lookalikes.json).
+All numbers are in [results/lookalikes.json](results/lookalikes.json) and [results/parkinson_check.json](results/parkinson_check.json).
 
 ## 1. A model that cannot see speed
+
+Run it with `python src/lookalikes.py`.
 
 If someone makes the same movements 1.5 times slower, physics fixes what happens to every measurement. Times grow 1.5 times. Speeds shrink by 1.5, accelerations by 1.5², jerks by 1.5³. Sizes, pressure and pen lifts stay the same.
 
@@ -38,9 +40,39 @@ I took the real healthy people and changed their numbers, then counted how many 
 
 The first rows are the point of the design, so 10% staying at 10% is expected, not a discovery. The last two rows are the new weak spot: **the speed-free model leans on size and pressure**, so someone who writes large because they cannot see well could still be flagged.
 
+**Do not trust the Parkinson-like row.** Section 2 tests real Parkinson's patients, and they are confused with Alzheimer's far more often than 4%. My simulation made writing slower and smaller but left pressure alone, and pressure turned out to matter most.
+
 These are made-up changes to real people. They are **not** patients with Parkinson's or arthritis. How much to slow or shrink the writing was my choice. The direction comes from papers: older people write [slower and lighter](https://doi.org/10.1007/BF03324840) (abstract only), and people with Parkinson's write [slower and smaller](https://doi.org/10.1371/journal.pone.0097614).
 
-## 2. Shapes, pressure and everything beyond time
+## 2. Real Parkinson's patients
+
+Run it with `python src/parkinson_check.py`. The recordings are [spiral tracings from 61 people with Parkinson's and 15 healthy people](data/PARKINSON_SOURCE.md) (Isenkul, Sakar and colleagues, [UCI dataset 395](https://doi.org/10.24432/C5Q01S), CC BY 4.0). They are set against DARWIN's two circle-tracing tasks.
+
+The two studies used different tablets and shapes, so each patient group is compared only with the healthy people from its own study.
+
+![How each measurement shifts in Alzheimer's and Parkinson's](results/parkinson_check.png)
+
+**The two diseases look alike where I had hoped they would not.** A small model taught to spot Alzheimer's from circle tracing (time, speed and pressure) was shown the spirals:
+
+| Who | People | Called "Alzheimer's" |
+|---|---:|---:|
+| People with Alzheimer's | 89 | 69% |
+| **People with Parkinson's** | **61** | **74%** |
+| Healthy, circles | 85 | 20% |
+| Healthy, spirals | 15 | 33% |
+
+It is really a "something is wrong with this person's hand" detector.
+
+- **Pressure is the main reason.** Both groups of patients press more lightly and less evenly than healthy people, by about the same amount. A model using pressure alone flags 90% of the Parkinson's patients.
+- **Speed is no help either.** One folder of Parkinson's patients was about as fast as the healthy people, and the other was faster.
+- **Shape is the best lead.** How far the line wobbles from a smooth spiral separates Parkinson's from healthy in both folders (AUC 0.81 and 0.92), better than anything else measured. DARWIN's published table has no wobble measurement, so I cannot yet say whether people with Alzheimer's wobble too. **If they do not, wobble is the pattern that tells the two apart.**
+- **The full model can do without pressure.** Taking all 50 pressure columns out of the 25-task speed-free model only moves its AUC from 0.96 to 0.95, and its accuracy from 88% to 86%. That removes the biggest known overlap at a small cost.
+
+**How far to trust this.** It is a rough test. Only 15 healthy people drew spirals, so the ranges are wide: 76% (52% to 100%) in the first Parkinson's folder and 72% (36% to 94%) in the second. Tracing a spiral on a screen is not the same as tracing a circle on paper. The spiral data gives no ages. And this is the small tracing model, not the full 25-task one, which cannot be run on spirals.
+
+**A trap in that dataset.** In its main folder, all 25 patients were recorded at one sampling rate and 14 of the 15 healthy people at another. That setting alone sorts 39 of 40 people correctly without looking at the drawing. Any model trained on the raw files could score about 97% and have learned nothing about Parkinson's. Here everyone is converted to the same rate and page shape first.
+
+## 3. Shapes, pressure and everything beyond time
 
 Each kind of measurement was given its own model.
 
@@ -60,7 +92,7 @@ One idea failed. I expected patients to be slow at *thinking* tasks but normal a
 
 **Fewer tasks.** With tasks chosen inside each training fold, 3 of the 25 give an AUC of 0.90, 5 give 0.92 and 10 give 0.94. The ones picked most often were writing a phone number from dictation (23), copying a postal form (19) and copying a set of words (17).
 
-## 3. Has this been done before?
+## 4. Has this been done before?
 
 Parts of it have. I did not find another study that rescales DARWIN to each person's own tempo, but I may have missed one.
 
@@ -73,7 +105,7 @@ Parts of it have. I did not find another study that rescales DARWIN to each pers
 | DARWIN, tested strictly | AUC 0.94 to 0.96 | [Fatima 2026](https://doi.org/10.1371/journal.pone.0361117) (abstract only) |
 | DARWIN from raw pen data, 48 measurements per task | best of many set-ups 94.2%, the average of their strongest method 87.1% | [Akyürek Anacur 2026](https://doi.org/10.3390/diagnostics16050697) |
 
-## 4. The 95% goal
+## 5. The 95% goal
 
 **This project does not reach 95% on everyone. It gets 88%.** Two results are worth having instead.
 
@@ -87,14 +119,14 @@ There are three reasons to doubt any 95% claim here, including mine if I ever ma
 2. **Bigger studies score lower, not higher.** Two teams used tens of thousands of real clock drawings from a US national survey. They reached [77%](https://doi.org/10.3389/fneur.2022.896403) and [76.5%](https://doi.org/10.1002/alz70858_097670) balanced accuracy (both abstract only). The second one was tested at a different clinic.
 3. **95% sounds better than it is.** If 1 person in 50 has the disease, a test that is right 95% of the time for both groups would still be wrong in 72% of its alarms.
 
-## 5. The data that would settle it
+## 6. The data that would settle it
 
 | Dataset | Who | Why it matters | Access |
 |---|---|---|---|
-| [Smits 2014](https://plos.figshare.com/articles/dataset/_Standardized_Handwriting_to_Assess_Bradykinesia_Micrographia_and_Tremor_in_Parkinson_s_Disease_/1034789) | 10 Parkinson's, 10 healthy | raw pen paths for circles and "elelel", close to DARWIN tasks 4, 5 and 9 | free download, 8 MB |
-| [UCI spiral drawings](https://archive.ics.uci.edu/dataset/395/parkinson+disease+spiral+drawings+using+digitized+graphics+tablet) | 62 Parkinson's, 15 healthy | the largest free tablet set of a look-alike disease | free download |
 | [DARWIN 48-feature files](https://zenodo.org/records/18413419) | the same 174 people | more shape and curve measurements, may include the raw pen paths | free download, 1.8 GB |
 | PaHaW | 37 Parkinson's, 38 healthy | words and sentences on a tablet | on request |
 | NHATS clock drawings | tens of thousands of drawings from older Americans | the only realistic route to more than 1,000 people | free after registering |
 
-None of these has been used here yet. The first real test is simple to state: train on DARWIN's circle and "le" tasks, run it on the Parkinson's patients in Smits 2014, and count how many are called Alzheimer's.
+None of these has been used here yet. The next test is simple to state: get DARWIN's raw pen paths, measure wobble on the circle tasks, and see whether people with Alzheimer's draw smooth circles.
+
+**A correction.** An earlier version of this page listed [Smits 2014](https://doi.org/10.1371/journal.pone.0097614) as a free download of raw pen paths. It is not. The [public file](https://plos.figshare.com/articles/dataset/_Standardized_Handwriting_to_Assess_Bradykinesia_Micrographia_and_Tremor_in_Parkinson_s_Disease_/1034789) holds three supplementary figures and a methods document, with no recordings.
