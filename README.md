@@ -8,6 +8,7 @@ It is a student research project. It is not a clinical tool and must not be used
 
 - **Speed alone goes a long way.** One number, average time per task, reaches an AUC of 0.91. All 450 measurements reach 0.96. (0.5 is guessing, 1 is perfect.)
 - **Speed is not needed.** A model that cannot see how fast someone writes does just as well: AUC 0.96, 88% accuracy.
+- **It is not just age.** The patients are 8 years older on average, but the model works almost as well on people of the same age (AUC 0.94).
 - **It cannot tell Alzheimer's from Parkinson's yet.** A small model taught Alzheimer's also flagged 74% of 61 people with Parkinson's.
 - **It does not reach 95%**, except on the 76% of people it feels sure about, where it is right 94.7% of the time.
 
@@ -41,11 +42,22 @@ Older people, people with sore hands and people with Parkinson's all write slowl
 - **Shape matters.** Size and shape alone, with no timing at all, reach an AUC of 0.93.
 - **95% is not reached for everyone, and 174 people could not prove it.** If the model may say "not sure", it answers for 76% of people and is right 94.7% of the time (91% to 98%).
 
+### Is it just age?
+
+![The models at equal age, and wobble in both diseases](results/same_age.png)
+
+The DARWIN table gives no ages. The team's [picture set](data/DARWIN_I_SOURCE.md) does, and the Alzheimer's group turns out to be **8 years older** (71.7 against 63.8).
+
+- **Age does not explain it.** In 53 pairs of the same age, the speed-free model still reaches an AUC of 0.94.
+- **Older healthy people are flagged more often:** 19% of those 70 and over, against 1% of those under 60.
+
 ### Tested on real Parkinson's patients
 
 ![How each measurement shifts in Alzheimer's and Parkinson's](results/parkinson_check.png)
 
-A small model taught Alzheimer's from circle tracing calls **74% of 61 people with Parkinson's "Alzheimer's"**, about as often as it flags real Alzheimer's patients (69%). Both diseases make people press more lightly and less evenly. This is a rough comparison across two studies with only 15 healthy spiral drawers, but the warning is clear: **these signs show that something is wrong, not which disease it is.** The best lead for telling them apart is how much the drawn line wobbles.
+A small model taught Alzheimer's from circle tracing calls **74% of 61 people with Parkinson's "Alzheimer's"**, about as often as it flags real Alzheimer's patients (69%). Both diseases make people press more lightly and less evenly. This is a rough comparison across two studies with only 15 healthy spiral drawers, but the warning is clear: **these signs show that something is wrong, not which disease it is.**
+
+I hoped wobbly lines would tell the two apart. They do not: people with Alzheimer's wobble too.
 
 [LOOKALIKES.md](LOOKALIKES.md) has the full results, what other papers found about Parkinson's and Lewy body disease, and which datasets would settle it.
 
@@ -68,6 +80,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 
 - The main results come from 174 people in one study, on one kind of tablet. No second group of Alzheimer's patients has been tested. The Parkinson's comparison is rough, because it joins two studies.
 - About half of this group has Alzheimer's. In the general public the share is far lower, so the accuracy would not carry over.
+- The patients are older than the healthy people. The same-age test above deals with that, but it leaves only 53 pairs.
 - Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but Parkinson's patients are still easily confused with Alzheimer's patients.
 - Model settings were fixed after a first look at the data, so small differences between models mean little.
 
@@ -78,6 +91,7 @@ pip install -r requirements.txt
 python src/handwriting.py     # about 2 minutes
 python src/lookalikes.py      # about 10 minutes
 python src/parkinson_check.py # about 2 minutes
+python src/same_age.py path/to/archive.zip   # needs a Kaggle download, about 2 minutes
 pytest -q
 ```
 
@@ -86,6 +100,7 @@ pytest -q
 | `src/handwriting.py` | stopwatch against the full models |
 | `src/lookalikes.py` | the speed-free model, same-speed pairs, "not sure" answers |
 | `src/parkinson_check.py` | real Parkinson's patients |
+| `src/same_age.py` | people of the same age, and wobble in both diseases |
 | `data/` | the datasets, each with a page on its source and licence |
 | `results/` | every number and figure on this page |
 
@@ -97,13 +112,14 @@ The old code still runs. [SYNTHETIC_PIPELINE.md](SYNTHETIC_PIPELINE.md) describe
 
 ## What I am working on next
 
-1. Get the raw pen paths for DARWIN and check whether people with Alzheimer's wobble like people with Parkinson's
-2. Find a study that recorded both diseases on the same tablet
+1. Find a study that recorded both diseases on the same tablet, with ages
+2. Make fewer mistakes on healthy people over 70
 3. More in [NEXT_STEPS.md](NEXT_STEPS.md)
 
 ## Data credits
 
 - **DARWIN handwriting:** N. D. Cilia, G. De Gregorio, C. De Stefano, F. Fontanella, A. Marcelli, A. Parziale (2022), [paper](https://doi.org/10.1016/j.engappai.2022.104822), CC BY 4.0. [Details](data/DARWIN_SOURCE.md)
+- **DARWIN-I pictures and ages:** T. D'Alessandro and the DARWIN team, [Kaggle](https://www.kaggle.com/datasets/tizianadalessandro/darwin-i), [paper](https://doi.org/10.1109/JBHI.2021.3101982). Not copied here. [Details](data/DARWIN_I_SOURCE.md)
 - **Parkinson's spiral drawings:** M. Isenkul, B. Sakar and colleagues (2013), UCI Machine Learning Repository, [doi 10.24432/C5Q01S](https://doi.org/10.24432/C5Q01S), CC BY 4.0. [Details and papers to cite](data/PARKINSON_SOURCE.md)
 - **Synthetic Alzheimer's table:** Rabie El Kharoua, [Kaggle](https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset), CC BY 4.0
 

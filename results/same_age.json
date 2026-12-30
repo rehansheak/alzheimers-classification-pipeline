@@ -1,0 +1,264 @@
+{
+  "order_check": {
+    "task 4, patients": {
+      "pressure_mean": 0.9597,
+      "mean_speed_on_paper": 0.9504
+    },
+    "task 4, healthy": {
+      "pressure_mean": 0.8034,
+      "mean_speed_on_paper": 0.9276
+    },
+    "task 24, healthy": {
+      "pressure_mean": 0.8251,
+      "mean_speed_on_paper": 0.8567
+    }
+  },
+  "age": {
+    "mean_age": {
+      "Alzheimer's": 71.6742,
+      "healthy": 63.8
+    },
+    "age_against_writing_time_in_healthy": 0.4635,
+    "everyone": {
+      "age alone": {
+        "value": 0.7004,
+        "low": 0.6228,
+        "high": 0.7745
+      },
+      "stopwatch": {
+        "value": 0.9065,
+        "low": 0.8624,
+        "high": 0.9449
+      },
+      "all measurements": {
+        "value": 0.9663,
+        "low": 0.9422,
+        "high": 0.9844
+      },
+      "speed-free": {
+        "value": 0.9581,
+        "low": 0.9301,
+        "high": 0.9802
+      },
+      "age and school": {
+        "value": 0.7054,
+        "low": 0.6275,
+        "high": 0.7831
+      }
+    },
+    "pairs": {
+      "same age (2 years)": {
+        "pairs": 53,
+        "age alone": {
+          "value": 0.5004,
+          "low": 0.4945,
+          "high": 0.5068
+        },
+        "stopwatch": {
+          "value": 0.8847,
+          "low": 0.8302,
+          "high": 0.9338
+        },
+        "all measurements": {
+          "value": 0.9516,
+          "low": 0.9089,
+          "high": 0.9833
+        },
+        "speed-free": {
+          "value": 0.9356,
+          "low": 0.89,
+          "high": 0.9708
+        },
+        "age and school": {
+          "value": 0.5247,
+          "low": 0.4699,
+          "high": 0.5767
+        }
+      },
+      "same age, only surely matched people": {
+        "pairs": 50,
+        "age alone": {
+          "value": 0.5006,
+          "low": 0.4958,
+          "high": 0.5068
+        },
+        "stopwatch": {
+          "value": 0.8848,
+          "low": 0.8308,
+          "high": 0.936
+        },
+        "all measurements": {
+          "value": 0.9528,
+          "low": 0.9112,
+          "high": 0.984
+        },
+        "speed-free": {
+          "value": 0.9412,
+          "low": 0.8992,
+          "high": 0.9756
+        },
+        "age and school": {
+          "value": 0.5296,
+          "low": 0.4736,
+          "high": 0.586
+        }
+      },
+      "same age and school (3 years)": {
+        "pairs": 52,
+        "age alone": {
+          "value": 0.5105,
+          "low": 0.4956,
+          "high": 0.5268
+        },
+        "stopwatch": {
+          "value": 0.8695,
+          "low": 0.8003,
+          "high": 0.9283
+        },
+        "all measurements": {
+          "value": 0.9382,
+          "low": 0.8927,
+          "high": 0.9741
+        },
+        "speed-free": {
+          "value": 0.9268,
+          "low": 0.8735,
+          "high": 0.9686
+        },
+        "age and school": {
+          "value": 0.4859,
+          "low": 0.4637,
+          "high": 0.5048
+        }
+      },
+      "same age (3 years) and same speed (10%)": {
+        "pairs": 31,
+        "age alone": {
+          "value": 0.4943,
+          "low": 0.4672,
+          "high": 0.5224
+        },
+        "stopwatch": {
+          "value": 0.5151,
+          "low": 0.4631,
+          "high": 0.5671
+        },
+        "all measurements": {
+          "value": 0.8044,
+          "low": 0.7014,
+          "high": 0.8918
+        },
+        "speed-free": {
+          "value": 0.769,
+          "low": 0.667,
+          "high": 0.8595
+        },
+        "age and school": {
+          "value": 0.4443,
+          "low": 0.3673,
+          "high": 0.5182
+        }
+      }
+    },
+    "healthy_people_by_age": {
+      "under 60": 34,
+      "60 to 69": 22,
+      "70 and over": 29
+    },
+    "healthy_people_wrongly_flagged": {
+      "stopwatch": {
+        "under 60": 0.0588,
+        "60 to 69": 0.1364,
+        "70 and over": 0.2897
+      },
+      "all measurements": {
+        "under 60": 0.0353,
+        "60 to 69": 0.0636,
+        "70 and over": 0.2828
+      },
+      "speed-free": {
+        "under 60": 0.0059,
+        "60 to 69": 0.1182,
+        "70 and over": 0.1931
+      }
+    }
+  },
+  "wobble": {
+    "fine": {
+      "Alzheimer's, circle 6 cm": {
+        "value": 0.7853,
+        "low": 0.7126,
+        "high": 0.8512
+      },
+      "Alzheimer's, circle 3 cm": {
+        "value": 0.704,
+        "low": 0.6159,
+        "high": 0.7823
+      },
+      "Parkinson's, folder 1": {
+        "value": 0.6293,
+        "low": 0.4267,
+        "high": 0.8108
+      },
+      "Parkinson's, folder 2": {
+        "value": 0.5185,
+        "low": 0.3648,
+        "high": 0.6704
+      }
+    },
+    "broad": {
+      "Alzheimer's, circle 6 cm": {
+        "value": 0.7846,
+        "low": 0.7139,
+        "high": 0.8518
+      },
+      "Alzheimer's, circle 3 cm": {
+        "value": 0.7345,
+        "low": 0.6539,
+        "high": 0.8083
+      },
+      "Parkinson's, folder 1": {
+        "value": 0.8133,
+        "low": 0.6427,
+        "high": 0.9413
+      },
+      "Parkinson's, folder 2": {
+        "value": 0.9185,
+        "low": 0.8278,
+        "high": 0.9797
+      }
+    },
+    "same_age_pairs_task_4": {
+      "fine": {
+        "pairs": 45,
+        "value": 0.7556,
+        "low": 0.6499,
+        "high": 0.8499
+      },
+      "broad": {
+        "pairs": 53,
+        "value": 0.7515,
+        "low": 0.6682,
+        "high": 0.8362
+      }
+    },
+    "drawings_measured": {
+      "fine, Alzheimer's, circle 6 cm": {
+        "AD": 77,
+        "HC": 77
+      },
+      "fine, Alzheimer's, circle 3 cm": {
+        "HC": 81,
+        "AD": 79
+      },
+      "broad, Alzheimer's, circle 6 cm": {
+        "AD": 89,
+        "HC": 84
+      },
+      "broad, Alzheimer's, circle 3 cm": {
+        "AD": 87,
+        "HC": 83
+      }
+    }
+  }
+}

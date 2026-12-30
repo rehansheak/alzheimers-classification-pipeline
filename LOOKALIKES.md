@@ -2,7 +2,7 @@
 
 Slow writing is not Alzheimer's. Age, sore hands, poor eyesight, Parkinson's disease or just being a careful writer can all cause it. This page covers three things: what I tested, what other people have already found, and what it would take to reach 95% on 1,000 real patients.
 
-All numbers are in [results/lookalikes.json](results/lookalikes.json) and [results/parkinson_check.json](results/parkinson_check.json).
+All numbers are in [results/lookalikes.json](results/lookalikes.json), [results/parkinson_check.json](results/parkinson_check.json) and [results/same_age.json](results/same_age.json).
 
 ## 1. A model that cannot see speed
 
@@ -65,14 +65,49 @@ It is really a "something is wrong with this person's hand" detector.
 
 - **Pressure is the main reason.** Both groups of patients press more lightly and less evenly than healthy people, by about the same amount. A model using pressure alone flags 90% of the Parkinson's patients.
 - **Speed is no help either.** One folder of Parkinson's patients was about as fast as the healthy people, and the other was faster.
-- **Shape is the best lead.** How far the line wobbles from a smooth spiral separates Parkinson's from healthy in both folders (AUC 0.81 and 0.92), better than anything else measured. DARWIN's published table has no wobble measurement, so I cannot yet say whether people with Alzheimer's wobble too. **If they do not, wobble is the pattern that tells the two apart.**
+- **Wobble does not settle it either.** How far the line strays from a smooth spiral separates Parkinson's from healthy in both folders (AUC 0.81 and 0.92). I had hoped people with Alzheimer's would draw smooth circles. They do not (section 3).
 - **The full model can do without pressure.** Taking all 50 pressure columns out of the 25-task speed-free model only moves its AUC from 0.96 to 0.95, and its accuracy from 88% to 86%. That removes the biggest known overlap at a small cost.
 
-**How far to trust this.** It is a rough test. Only 15 healthy people drew spirals, so the ranges are wide: 76% (52% to 100%) in the first Parkinson's folder and 72% (36% to 94%) in the second. Tracing a spiral on a screen is not the same as tracing a circle on paper. The spiral data gives no ages. And this is the small tracing model, not the full 25-task one, which cannot be run on spirals.
+**How far to trust this.** It is a rough test. Only 15 healthy people drew spirals, so the ranges are wide: 76% (52% to 100%) in the first Parkinson's folder and 72% (36% to 94%) in the second. Tracing a spiral on a screen is not the same as tracing a circle on paper. The spiral data gives no ages, so age cannot be ruled out there. And this is the small tracing model, not the full 25-task one, which cannot be run on spirals.
 
 **A trap in that dataset.** In its main folder, all 25 patients were recorded at one sampling rate and 14 of the 15 healthy people at another. That setting alone sorts 39 of 40 people correctly without looking at the drawing. Any model trained on the raw files could score about 97% and have learned nothing about Parkinson's. Here everyone is converted to the same rate and page shape first.
 
-## 3. Shapes, pressure and everything beyond time
+## 3. Is it just age? And who wobbles?
+
+Run it with `python src/same_age.py path/to/archive.zip`. It needs the team's own picture set, [DARWIN-I](data/DARWIN_I_SOURCE.md), which comes with everyone's age.
+
+![The models at equal age, and wobble in both diseases](results/same_age.png)
+
+**The two groups are not the same age.** The Alzheimer's group averages 71.7 years and the healthy group 63.8. Some papers that use DARWIN describe the groups as matched for age. The information sheet says otherwise, and so does [a thesis from the team](https://iris.unicas.it/retrieve/b697c663-3f2f-434c-9f81-07921a87f335/Tesi_dottorato_Unicas_36_DALESSANDRO_Tiziana.pdf). Age alone reaches an AUC of 0.70, and older healthy people do write more slowly (correlation 0.46). So any model trained on DARWIN could be reading age in part.
+
+**Age does not explain the result.** I paired each patient with a healthy person within two years of the same age:
+
+| Model | Everyone | 53 pairs of the same age | 31 pairs of the same age **and** speed |
+|---|---:|---:|---:|
+| Age alone | 0.70 | 0.50, a coin flip | 0.49 |
+| Stopwatch | 0.91 | 0.88 (0.83 to 0.93) | 0.52 |
+| All 450 measurements | 0.97 | 0.95 (0.91 to 0.98) | 0.80 (0.70 to 0.89) |
+| **Speed-free** | **0.96** | **0.94 (0.89 to 0.97)** | 0.77 (0.67 to 0.86) |
+
+Matching on years of school as well barely changes it (0.93). (This test used 5 repeats instead of 10, so the "everyone" column can differ from section 1 by 0.01.)
+
+**But older healthy people pay for the mistakes.** Share of healthy people wrongly flagged:
+
+| Age | People | Stopwatch | All 450 | Speed-free |
+|---|---:|---:|---:|---:|
+| Under 60 | 34 | 6% | 4% | 1% |
+| 60 to 69 | 22 | 14% | 6% | 12% |
+| 70 and over | 29 | 29% | 28% | **19%** |
+
+An overall false alarm rate of about 10% hides this. The people most likely to take such a test are the ones it gets wrong most often.
+
+**People with Alzheimer's wobble too.** I measured the circles in the pictures in two ways: how far the line strays from a true circle, and how much a single stroke shakes over a short stretch. Both are higher in Alzheimer's (AUC 0.78 and 0.79 on the large circle, 0.73 and 0.70 on the small one). Among people of the same age they still are (0.75 and 0.76). Parkinson's patients stray as well, so **a wobbly line alone cannot tell the two diseases apart**.
+
+One hint is left. Parkinson's patients did not clearly shake more than healthy people over short stretches (0.63 and 0.52, with wide ranges). That could be a real difference, or it could be the 15 healthy spiral drawers and the different tablet.
+
+**How far to trust this.** The UCI table lists the healthy people in a different order from the information sheet, so I had to work out who is who from pressure and speed. The match is strong (correlations of 0.80 to 0.93), but about eight people could be one row off. Leaving them out changes nothing (0.94). Strokes that cross cannot be measured for shake, which leaves out about 9% of the circles.
+
+## 4. Shapes, pressure and everything beyond time
 
 Each kind of measurement was given its own model.
 
@@ -92,7 +127,7 @@ One idea failed. I expected patients to be slow at *thinking* tasks but normal a
 
 **Fewer tasks.** With tasks chosen inside each training fold, 3 of the 25 give an AUC of 0.90, 5 give 0.92 and 10 give 0.94. The ones picked most often were writing a phone number from dictation (23), copying a postal form (19) and copying a set of words (17).
 
-## 4. Has this been done before?
+## 5. Has this been done before?
 
 Parts of it have. I did not find another study that rescales DARWIN to each person's own tempo, but I may have missed one.
 
@@ -105,7 +140,7 @@ Parts of it have. I did not find another study that rescales DARWIN to each pers
 | DARWIN, tested strictly | AUC 0.94 to 0.96 | [Fatima 2026](https://doi.org/10.1371/journal.pone.0361117) (abstract only) |
 | DARWIN from raw pen data, 48 measurements per task | best of many set-ups 94.2%, the average of their strongest method 87.1% | [Akyürek Anacur 2026](https://doi.org/10.3390/diagnostics16050697) |
 
-## 5. The 95% goal
+## 6. The 95% goal
 
 **This project does not reach 95% on everyone. It gets 88%.** Two results are worth having instead.
 
@@ -119,14 +154,14 @@ There are three reasons to doubt any 95% claim here, including mine if I ever ma
 2. **Bigger studies score lower, not higher.** Two teams used tens of thousands of real clock drawings from a US national survey. They reached [77%](https://doi.org/10.3389/fneur.2022.896403) and [76.5%](https://doi.org/10.1002/alz70858_097670) balanced accuracy (both abstract only). The second one was tested at a different clinic.
 3. **95% sounds better than it is.** If 1 person in 50 has the disease, a test that is right 95% of the time for both groups would still be wrong in 72% of its alarms.
 
-## 6. The data that would settle it
+## 7. The data that would settle it
 
 | Dataset | Who | Why it matters | Access |
 |---|---|---|---|
-| [DARWIN 48-feature files](https://zenodo.org/records/18413419) | the same 174 people | more shape and curve measurements, may include the raw pen paths | free download, 1.8 GB |
+| DARWIN raw pen paths | the same 174 people | true speed and shake along every stroke. Papers use them, but I found no public download | ask the DARWIN team |
 | PaHaW | 37 Parkinson's, 38 healthy | words and sentences on a tablet | on request |
 | NHATS clock drawings | tens of thousands of drawings from older Americans | the only realistic route to more than 1,000 people | free after registering |
 
-None of these has been used here yet. The next test is simple to state: get DARWIN's raw pen paths, measure wobble on the circle tasks, and see whether people with Alzheimer's draw smooth circles.
+None of these has been used here yet. What would settle Alzheimer's against Parkinson's is **one study that recorded both diseases on the same tablet, with ages**.
 
-**A correction.** An earlier version of this page listed [Smits 2014](https://doi.org/10.1371/journal.pone.0097614) as a free download of raw pen paths. It is not. The [public file](https://plos.figshare.com/articles/dataset/_Standardized_Handwriting_to_Assess_Bradykinesia_Micrographia_and_Tremor_in_Parkinson_s_Disease_/1034789) holds three supplementary figures and a methods document, with no recordings.
+**Corrections.** An earlier version of this page called wobble the best lead for telling the two diseases apart. Section 3 shows it is not. An earlier version also listed [Smits 2014](https://doi.org/10.1371/journal.pone.0097614) as a free download of raw pen paths. It is not. The [public file](https://plos.figshare.com/articles/dataset/_Standardized_Handwriting_to_Assess_Bradykinesia_Micrographia_and_Tremor_in_Parkinson_s_Disease_/1034789) holds three supplementary figures and a methods document, with no recordings. The [18-measurement files on Zenodo](https://zenodo.org/records/18413419) looked like they might hold pen paths, but the folders are named as datasets and model results.
