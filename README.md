@@ -10,7 +10,8 @@ It is a student research project. It is not a clinical tool and must not be used
 - **Speed is not needed.** A model that cannot see how fast someone writes does just as well: AUC 0.96, 88% accuracy.
 - **It is not just age.** The patients are 8 years older on average, but the model works almost as well on people of the same age (AUC 0.94).
 - **It cannot tell Alzheimer's from Parkinson's yet.** A small model taught Alzheimer's also flagged 74% of 61 people with Parkinson's.
-- **It does not reach 95%**, except on the 76% of people it feels sure about, where it is right 94.7% of the time.
+- **Letting each kind of measurement vote works best so far.** Accuracy goes from 88% to 90%, and false alarms fall from 10% to 7%. Writing large no longer fools it.
+- **It does not reach 95% on everyone.** When it may say "not sure", it answers for 85% of people and is right 95.8% of the time (93% to 98%).
 
 ## How far does a stopwatch get?
 
@@ -38,9 +39,27 @@ Older people, people with sore hands and people with Parkinson's all write slowl
 
 - **It is just as good:** AUC 0.96 and 88% accuracy, the same as using everything.
 - **Slowing a healthy person down no longer fools it.** Made 50% slower on the computer, 95% of healthy people were flagged by the full model and 10% by this one.
-- **It is not solved.** Among 32 pairs of patients and healthy people who write at the same speed, it drops to an AUC of 0.75. It is also more easily fooled by people who write large.
+- **It is not solved.** Among 32 pairs of patients and healthy people who write at the same speed, it drops to an AUC of 0.75. It was also easily fooled by people who write large, which the next section fixes.
 - **Shape matters.** Size and shape alone, with no timing at all, reach an AUC of 0.93.
-- **95% is not reached for everyone, and 174 people could not prove it.** If the model may say "not sure", it answers for 76% of people and is right 94.7% of the time (91% to 98%).
+- **95% is not reached for everyone, and 174 people could not prove it.** Even a perfect-looking score on a group this small leaves room for doubt.
+
+### Six small models and a vote
+
+The speed-free model still saw how large people write and how hard they press. Somebody with poor eyesight who writes large could be flagged for that alone. So I took those two habits out as well, by comparing each person with their own average. Then each kind of measurement got its own model: time, speed, tremor, size and shape, pressure, and pen lifts. The six votes count equally.
+
+| | Speed-free, before | Six votes |
+|---|---:|---:|
+| AUC, everyone | 0.956 | **0.976** |
+| Accuracy | 88% | **90%** (86% to 94%) |
+| Patients caught | 86% | 87% |
+| Healthy people wrongly flagged | 10% | **7%** |
+| ...after making them write 30% larger | 34% | **7%** |
+| ...after making them press 30% lighter | 31% | **7%** |
+| AUC on 32 pairs who write at the same speed | 0.75 | **0.86** |
+
+- **Which kind matters most?** None of them by much. Time gets 22% of the weight and tremor 12%, and weighting the votes that way did no better than counting them equally.
+- **The larger writing and lighter pressing are simulated**, so 7% staying at 7% is what the design should do. The real gains are the first four rows and the last one.
+- **I tried several versions on the same 174 people.** That makes the best one look a little better than it is. Only new patients can settle it.
 
 ### Is it just age?
 
@@ -90,6 +109,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 pip install -r requirements.txt
 python src/handwriting.py     # about 2 minutes
 python src/lookalikes.py      # about 10 minutes
+python src/own_hand.py        # about 20 minutes
 python src/parkinson_check.py # about 2 minutes
 python src/same_age.py path/to/archive.zip   # needs a Kaggle download, about 2 minutes
 pytest -q
@@ -99,6 +119,7 @@ pytest -q
 |---|---|
 | `src/handwriting.py` | stopwatch against the full models |
 | `src/lookalikes.py` | the speed-free model, same-speed pairs, "not sure" answers |
+| `src/own_hand.py` | takes out writing size and pressure habits, then lets six small models vote |
 | `src/parkinson_check.py` | real Parkinson's patients |
 | `src/same_age.py` | people of the same age, and wobble in both diseases |
 | `data/` | the datasets, each with a page on its source and licence |
@@ -112,9 +133,10 @@ The old code still runs. [SYNTHETIC_PIPELINE.md](SYNTHETIC_PIPELINE.md) describe
 
 ## What I am working on next
 
-1. Find a study that recorded both diseases on the same tablet, with ages
-2. Make fewer mistakes on healthy people over 70
-3. More in [NEXT_STEPS.md](NEXT_STEPS.md)
+1. Test the six votes on people from a second study
+2. Find a study that recorded several diseases on the same tablet, with ages
+3. Make fewer mistakes on healthy people over 70
+4. More in [NEXT_STEPS.md](NEXT_STEPS.md)
 
 ## Data credits
 

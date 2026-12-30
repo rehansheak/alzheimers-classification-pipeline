@@ -1,0 +1,218 @@
+{
+  "size_alone_auc": 0.6487772637144745,
+  "models": {
+    "speed-free (before)": {
+      "auc": 0.956179775280899,
+      "auc_low": 0.9302843915343915,
+      "auc_high": 0.9797767589191395,
+      "accuracy": 0.8781609195402298
+    },
+    "speed and size removed": {
+      "auc": 0.9606080634500991,
+      "auc_low": 0.9387245833851511,
+      "auc_high": 0.9826116015953007,
+      "accuracy": 0.8741379310344829
+    },
+    "speed, size and pressure removed": {
+      "auc": 0.9576206212822207,
+      "auc_low": 0.9317633668061654,
+      "auc_high": 0.9793246935083908,
+      "accuracy": 0.8643678160919539
+    },
+    "equal votes": {
+      "auc": 0.9764309319233311,
+      "auc_low": 0.9611510262175533,
+      "auc_high": 0.9927250599852343,
+      "accuracy": 0.8988505747126435
+    },
+    "weighted votes": {
+      "auc": 0.9770522141440846,
+      "auc_low": 0.9611092641843972,
+      "auc_high": 0.9924535044941671,
+      "accuracy": 0.8982758620689657
+    }
+  },
+  "equal_votes_minus_speed_free_auc": [
+    0.02119958805561643,
+    0.009246035635830253,
+    0.036892312782469246
+  ],
+  "same_size": {
+    "pairs": 63,
+    "speed-free (before)": {
+      "auc": 0.9533887629125726,
+      "low": 0.919368858654573,
+      "high": 0.9795918367346939
+    },
+    "speed and size removed": {
+      "auc": 0.9644746787603931,
+      "low": 0.9352418745275888,
+      "high": 0.9861426051902242
+    },
+    "speed, size and pressure removed": {
+      "auc": 0.9594356261022927,
+      "low": 0.9289430587049635,
+      "high": 0.982615268329554
+    },
+    "equal votes": {
+      "auc": 0.9798437893675989,
+      "low": 0.9599395313681028,
+      "high": 0.9937011841773746
+    },
+    "weighted votes": {
+      "auc": 0.9790879314688838,
+      "low": 0.9584215167548501,
+      "high": 0.9931972789115646
+    }
+  },
+  "same_speed": {
+    "pairs": 32,
+    "speed-free (before)": {
+      "auc": 0.75,
+      "low": 0.65234375,
+      "high": 0.8486328125
+    },
+    "speed and size removed": {
+      "auc": 0.771484375,
+      "low": 0.6747802734375,
+      "high": 0.8642822265624999
+    },
+    "speed, size and pressure removed": {
+      "auc": 0.7353515625,
+      "low": 0.623046875,
+      "high": 0.8349609375
+    },
+    "equal votes": {
+      "auc": 0.86328125,
+      "low": 0.7783203125,
+      "high": 0.9346191406249997
+    },
+    "weighted votes": {
+      "auc": 0.8603515625,
+      "low": 0.7802734375,
+      "high": 0.931640625
+    }
+  },
+  "healthy_people_wrongly_flagged": {
+    "speed-free (before)": {
+      "unchanged": 0.0988235294117647,
+      "50% slower": 0.0988235294117647,
+      "writes 30% larger": 0.3423529411764706,
+      "writes 60% larger": 0.52,
+      "writes 30% smaller": 0.024705882352941175,
+      "presses 30% lighter": 0.30941176470588233,
+      "large, slow and light": 0.5164705882352941
+    },
+    "speed and size removed": {
+      "unchanged": 0.09529411764705882,
+      "50% slower": 0.09529411764705882,
+      "writes 30% larger": 0.09529411764705882,
+      "writes 60% larger": 0.09647058823529411,
+      "writes 30% smaller": 0.09176470588235294,
+      "presses 30% lighter": 0.31058823529411766,
+      "large, slow and light": 0.31058823529411766
+    },
+    "speed, size and pressure removed": {
+      "unchanged": 0.10705882352941176,
+      "50% slower": 0.10705882352941176,
+      "writes 30% larger": 0.10705882352941176,
+      "writes 60% larger": 0.10823529411764705,
+      "writes 30% smaller": 0.10470588235294118,
+      "presses 30% lighter": 0.10705882352941176,
+      "large, slow and light": 0.10705882352941176
+    },
+    "equal votes": {
+      "unchanged": 0.06705882352941177,
+      "50% slower": 0.06705882352941177,
+      "writes 30% larger": 0.07058823529411765,
+      "writes 60% larger": 0.07176470588235294,
+      "writes 30% smaller": 0.06705882352941177,
+      "presses 30% lighter": 0.06705882352941177,
+      "large, slow and light": 0.06705882352941177
+    },
+    "weighted votes": {
+      "unchanged": 0.06941176470588235,
+      "50% slower": 0.07058823529411765,
+      "writes 30% larger": 0.07058823529411765,
+      "writes 60% larger": 0.07058823529411765,
+      "writes 30% smaller": 0.06823529411764706,
+      "presses 30% lighter": 0.06588235294117648,
+      "large, slow and light": 0.06823529411764706
+    }
+  },
+  "patients_caught": {
+    "speed-free (before)": 0.8561797752808988,
+    "speed and size removed": 0.8449438202247191,
+    "speed, size and pressure removed": 0.8370786516853933,
+    "equal votes": 0.8662921348314607,
+    "weighted votes": 0.8674157303370786
+  },
+  "each_kind_alone": {
+    "time": {
+      "auc": 0.9522273628552546,
+      "accuracy": 0.882183908045977
+    },
+    "speed and smoothness": {
+      "auc": 0.9112227362855254,
+      "accuracy": 0.7982758620689655
+    },
+    "tremor": {
+      "auc": 0.9183344348975544,
+      "accuracy": 0.8218390804597702
+    },
+    "size and shape": {
+      "auc": 0.923013879709187,
+      "accuracy": 0.8488505747126437
+    },
+    "pressure": {
+      "auc": 0.9130072703238599,
+      "accuracy": 0.8160919540229885
+    },
+    "pen lifts": {
+      "auc": 0.9349636483807006,
+      "accuracy": 0.8741379310344828
+    }
+  },
+  "weights": {
+    "time": {
+      "average": 0.22085773259454133,
+      "low": 0.18781674358650627,
+      "high": 0.26424349240730566
+    },
+    "speed and smoothness": {
+      "average": 0.15770269994728284,
+      "low": 0.12715823182908406,
+      "high": 0.18649867431493874
+    },
+    "tremor": {
+      "average": 0.12383224891062378,
+      "low": 0.09166443418415195,
+      "high": 0.17852987365121753
+    },
+    "size and shape": {
+      "average": 0.1854940058082216,
+      "low": 0.1452079438758028,
+      "high": 0.23270703057263142
+    },
+    "pressure": {
+      "average": 0.17030748633918477,
+      "low": 0.10882453021073869,
+      "high": 0.22424228028211515
+    },
+    "pen lifts": {
+      "average": 0.1418058264001457,
+      "low": 0.09108650303097897,
+      "high": 0.18541323925015563
+    }
+  },
+  "not_sure": {
+    "answered": 0.853448275862069,
+    "right_when_answered": 0.9575757575757575,
+    "low": 0.9265,
+    "high": 0.9829
+  },
+  "equal_votes_accuracy_95": [
+    0.8552,
+    0.9385
+  ]
+}

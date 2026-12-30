@@ -38,11 +38,39 @@ I took the real healthy people and changed their numbers, then counted how many 
 | writing 30% larger | **16%** | 16% | 34% |
 | pressing 30% lighter | **16%** | 35% | 31% |
 
-The first rows are the point of the design, so 10% staying at 10% is expected, not a discovery. The last two rows are the new weak spot: **the speed-free model leans on size and pressure**, so someone who writes large because they cannot see well could still be flagged.
+The first rows are the point of the design, so 10% staying at 10% is expected, not a discovery. The last two rows are the new weak spot: **the speed-free model leans on size and pressure**, so someone who writes large because they cannot see well could still be flagged. Section 1b fixes that.
 
 **Do not trust the Parkinson-like row.** Section 2 tests real Parkinson's patients, and they are confused with Alzheimer's far more often than 4%. My simulation made writing slower and smaller but left pressure alone, and pressure turned out to matter most.
 
 These are made-up changes to real people. They are **not** patients with Parkinson's or arthritis. How much to slow or shrink the writing was my choice. The direction comes from papers: older people write [slower and lighter](https://doi.org/10.1007/BF03324840) (abstract only), and people with Parkinson's write [slower and smaller](https://doi.org/10.1371/journal.pone.0097614).
+
+## 1b. Taking out size and pressure too, then voting
+
+Run it with `python src/own_hand.py`. Everything is in [results/own_hand.json](results/own_hand.json).
+
+Each person is now compared with their own average tempo, size and pressure. Then there are six models, one for each kind of measurement, and they vote.
+
+| Healthy people wrongly flagged when changed to be... | Speed-free | Speed and size out | All three out | Six votes |
+|---|---:|---:|---:|---:|
+| unchanged | 10% | 10% | 11% | **7%** |
+| 50% slower | 10% | 10% | 11% | **7%** |
+| writing 30% larger | 34% | 10% | 11% | **7%** |
+| writing 60% larger | 52% | 10% | 11% | **7%** |
+| pressing 30% lighter | 31% | 31% | 11% | **7%** |
+| large, slow and light together | 52% | 31% | 11% | **7%** |
+
+| Model | AUC, everyone | Accuracy | AUC, 63 pairs of the same size | AUC, 32 pairs of the same speed |
+|---|---:|---:|---:|---:|
+| Speed-free | 0.956 (0.930 to 0.980) | 87.8% | 0.95 | 0.75 (0.65 to 0.85) |
+| All three out | 0.958 (0.932 to 0.979) | 86.4% | 0.96 | 0.74 (0.62 to 0.83) |
+| **Six equal votes** | **0.976 (0.961 to 0.993)** | **89.9%** | **0.98** | **0.86 (0.78 to 0.93)** |
+| Six weighted votes | 0.977 (0.961 to 0.992) | 89.8% | 0.98 | 0.86 (0.78 to 0.93) |
+
+The votes beat the speed-free model by 0.021 in AUC (95% interval 0.009 to 0.037).
+
+**How much each kind counts** when the weights are learned: time 22%, size and shape 19%, pressure 17%, speed and smoothness 16%, pen lifts 14%, tremor 12%. No kind stands out, which is why equal votes do just as well.
+
+**How far to trust this.** The changes are simulated. One column, the dispersion index, should also change with size, but the dataset does not say how, so it was left alone. And this is the best of several designs tried on the same people, so expect it to do a little worse on new ones. It has not been tested against Parkinson's patients, because the spiral recordings do not have the 25 tasks.
 
 ## 2. Real Parkinson's patients
 
@@ -142,9 +170,9 @@ Parts of it have. I did not find another study that rescales DARWIN to each pers
 
 ## 6. The 95% goal
 
-**This project does not reach 95% on everyone. It gets 88%.** Two results are worth having instead.
+**This project does not reach 95% on everyone. It gets 90%.** Two results are worth having instead.
 
-**It reaches about 95% when it is allowed to say "not sure".** The model sets its own confidence cut-off inside the training data. It then answers for 76% of people and is right **94.7%** of the time (95% interval 91% to 98%). The other 24% would go to a doctor. For a screening tool that is a sensible design, and it is the closest I can honestly get to the target today.
+**It reaches about 95% when it is allowed to say "not sure".** The model sets its own confidence cut-off inside the training data. With the six votes it answers for 85% of people and is right **95.8%** of the time (95% interval 93% to 98%). The other 15% would go to a doctor. (The older speed-free model managed 94.7% on 76% of people.) For a screening tool that is a sensible design, and it is the closest I can honestly get to the target today.
 
 **Nobody can prove 95% with 174 people.** To be confident the true figure is above 95%, a model would need 171 of 174 right. With 1,000 people it would need 964.
 
@@ -159,6 +187,8 @@ There are three reasons to doubt any 95% claim here, including mine if I ever ma
 | Dataset | Who | Why it matters | Access |
 |---|---|---|---|
 | DARWIN raw pen paths | the same 174 people | true speed and shake along every stroke. Papers use them, but I found no public download | ask the DARWIN team |
+| [Tablet and smartpen data from Milan](https://zenodo.org/records/19498305) | healthy people and people with dementia | a second group, free to download. I have not opened the file yet, so I do not know how many people or which diagnoses | free, CC BY 4.0 |
+| [Johns Hopkins](https://arxiv.org/abs/2409.08303) | 21 Alzheimer's, 35 Parkinson's, 15 people with diseases that mimic Parkinson's, 42 healthy | **several diseases on the same tablet**, which is what this project needs most | not public yet |
 | PaHaW | 37 Parkinson's, 38 healthy | words and sentences on a tablet | on request |
 | NHATS clock drawings | tens of thousands of drawings from older Americans | the only realistic route to more than 1,000 people | free after registering |
 
