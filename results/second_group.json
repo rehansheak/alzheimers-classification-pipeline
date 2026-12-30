@@ -1,0 +1,107 @@
+{
+  "people": {
+    "healthy": 210,
+    "dementia": 12,
+    "used_as_ruler": 50,
+    "healthy_80_plus": 21,
+    "mean_age_dementia": 88.58333333333333,
+    "mean_age_healthy_80_plus": 84.19047619047619
+  },
+  "trained_on_DARWIN": {
+    "time and pressure": {
+      "auc_dementia_vs_healthy_80_plus": 0.9722222222222222,
+      "interval": [
+        0.9126984126984127,
+        1.0
+      ],
+      "flagged": {
+        "dementia": [
+          12,
+          12
+        ],
+        "healthy under 40": [
+          7,
+          85
+        ],
+        "healthy 40 to 54": [
+          4,
+          45
+        ],
+        "healthy 75 to 79": [
+          6,
+          9
+        ],
+        "healthy 80 and over": [
+          13,
+          21
+        ]
+      }
+    },
+    "time": {
+      "auc_dementia_vs_healthy_80_plus": 0.9523809523809524,
+      "interval": [
+        0.8650793650793651,
+        1.0
+      ],
+      "flagged": {
+        "dementia": [
+          12,
+          12
+        ],
+        "healthy under 40": [
+          8,
+          85
+        ],
+        "healthy 40 to 54": [
+          4,
+          45
+        ],
+        "healthy 75 to 79": [
+          6,
+          9
+        ],
+        "healthy 80 and over": [
+          14,
+          21
+        ]
+      }
+    },
+    "pressure": {
+      "auc_dementia_vs_healthy_80_plus": 0.9444444444444445,
+      "interval": [
+        0.8531746031746031,
+        1.0
+      ],
+      "flagged": {
+        "dementia": [
+          12,
+          12
+        ],
+        "healthy under 40": [
+          23,
+          85
+        ],
+        "healthy 40 to 54": [
+          19,
+          45
+        ],
+        "healthy 75 to 79": [
+          4,
+          9
+        ],
+        "healthy 80 and over": [
+          11,
+          21
+        ]
+      }
+    }
+  },
+  "each_measurement_dementia_vs_healthy_80_plus": {
+    "time_signature": 0.9126984126984127,
+    "pressure_signature": 0.19841269841269843,
+    "time_words": 0.9603174603174603,
+    "pressure_words": 0.01587301587301588,
+    "time_sentence": 0.9166666666666666,
+    "pressure_sentence": 0.09920634920634924
+  }
+}

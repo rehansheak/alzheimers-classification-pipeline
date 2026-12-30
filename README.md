@@ -80,6 +80,15 @@ I hoped wobbly lines would tell the two apart. They do not: people with Alzheime
 
 [LOOKALIKES.md](LOOKALIKES.md) has the full results, what other papers found about Parkinson's and Lewy body disease, and which datasets would settle it.
 
+### Tested on people from another country
+
+Researchers in Milan recorded [210 healthy people and 12 people with dementia](data/MILAN_SOURCE.md) signing, writing words and writing a sentence. I taught a small model on DARWIN only, using the two measurements both studies share (time and pressure), and then scored Milan.
+
+- **It ranks people well.** Against healthy people aged 80 and over, the AUC is 0.97 (95% interval 0.91 to 1.00). With only 12 patients, that could easily be luck in part.
+- **It cannot be used on very old people as it is.** It flagged all 12 people with dementia, but also **13 of the 21** healthy people aged 80 and over. Among healthy people under 40 it flagged 7 of 85.
+
+So slow, light writing shows up in dementia in a second country too, but the cut-off learned on people in their 60s and 70s is wrong for people in their 80s. This is a two-measurement model, not the six-model vote, because Milan did not record what the others need.
+
 ## Why the way you test matters
 
 With 450 columns and 174 people, some columns will match the diagnosis by luck. If you pick the best 20 columns using everyone, and only then split into training and test sets, the test is no longer fair.
@@ -97,7 +106,7 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 
 ## Limits
 
-- The main results come from 174 people in one study, on one kind of tablet. No second group of Alzheimer's patients has been tested. The Parkinson's comparison is rough, because it joins two studies.
+- The main results come from 174 people in one study, on one kind of tablet. The full model has not been tested on a second group. The Milan check uses a much smaller model, and only 12 people with dementia of an unstated kind. The Parkinson's comparison is rough, because it joins two studies.
 - About half of this group has Alzheimer's. In the general public the share is far lower, so the accuracy would not carry over.
 - The patients are older than the healthy people. The same-age test above deals with that, but it leaves only 53 pairs.
 - Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but Parkinson's patients are still easily confused with Alzheimer's patients.
@@ -111,6 +120,7 @@ python src/handwriting.py     # about 2 minutes
 python src/lookalikes.py      # about 10 minutes
 python src/own_hand.py        # about 20 minutes
 python src/parkinson_check.py # about 2 minutes
+python src/second_group.py    # a few seconds
 python src/same_age.py path/to/archive.zip   # needs a Kaggle download, about 2 minutes
 pytest -q
 ```
@@ -121,6 +131,7 @@ pytest -q
 | `src/lookalikes.py` | the speed-free model, same-speed pairs, "not sure" answers |
 | `src/own_hand.py` | takes out writing size and pressure habits, then lets six small models vote |
 | `src/parkinson_check.py` | real Parkinson's patients |
+| `src/second_group.py` | a small model taught on DARWIN and scored on people in Milan |
 | `src/same_age.py` | people of the same age, and wobble in both diseases |
 | `data/` | the datasets, each with a page on its source and licence |
 | `results/` | every number and figure on this page |
@@ -143,6 +154,7 @@ The old code still runs. [SYNTHETIC_PIPELINE.md](SYNTHETIC_PIPELINE.md) describe
 - **DARWIN handwriting:** N. D. Cilia, G. De Gregorio, C. De Stefano, F. Fontanella, A. Marcelli, A. Parziale (2022), [paper](https://doi.org/10.1016/j.engappai.2022.104822), CC BY 4.0. [Details](data/DARWIN_SOURCE.md)
 - **DARWIN-I pictures and ages:** T. D'Alessandro and the DARWIN team, [Kaggle](https://www.kaggle.com/datasets/tizianadalessandro/darwin-i), [paper](https://doi.org/10.1109/JBHI.2021.3101982). Not copied here. [Details](data/DARWIN_I_SOURCE.md)
 - **Parkinson's spiral drawings:** M. Isenkul, B. Sakar and colleagues (2013), UCI Machine Learning Repository, [doi 10.24432/C5Q01S](https://doi.org/10.24432/C5Q01S), CC BY 4.0. [Details and papers to cite](data/PARKINSON_SOURCE.md)
+- **Milan handwriting:** A. N. Preti and N. Bolognini (2026), [doi 10.5281/zenodo.19498305](https://doi.org/10.5281/zenodo.19498305), CC BY 4.0, cut down to the columns used here. [Details](data/MILAN_SOURCE.md)
 - **Synthetic Alzheimer's table:** Rabie El Kharoua, [Kaggle](https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset), CC BY 4.0
 
 ## Disclaimer

@@ -135,6 +135,31 @@ One hint is left. Parkinson's patients did not clearly shake more than healthy p
 
 **How far to trust this.** The UCI table lists the healthy people in a different order from the information sheet, so I had to work out who is who from pressure and speed. The match is strong (correlations of 0.80 to 0.93), but about eight people could be one row off. Leaving them out changes nothing (0.94). Strokes that cross cannot be measured for shake, which leaves out about 9% of the circles.
 
+## 3b. A second group, in Milan
+
+The Milan file has 210 healthy adults and 12 people with dementia ([source](data/MILAN_SOURCE.md)). The patients are 82 to 96 years old. The file does not say which kind of dementia they have.
+
+**What I did.** The two studies share three tasks (signature, words, sentence) and two tablet measurements (time and average pressure). A model learned from DARWIN's 174 people only. The tablets use different units, so each study was measured against its own healthy people. For Milan those were the 50 healthy people aged 55 to 74, and they were not scored.
+
+| Group in Milan | Flagged |
+|---|---:|
+| People with dementia, 82 to 96 | 12 of 12 |
+| Healthy, 80 and over | 13 of 21 |
+| Healthy, 75 to 79 | 6 of 9 |
+| Healthy, 40 to 54 | 4 of 45 |
+| Healthy, under 40 | 7 of 85 |
+
+**The order is right.** Against healthy people of 80 and over the AUC is 0.97 (95% interval 0.91 to 1.00). Time alone gives 0.95 and pressure alone 0.94. Among people with eight or fewer years of school it is 0.95, and among people of 85 and over it is also 0.95, with only 8 healthy people and 7 patients.
+
+**The cut-off is wrong for this age.** A tool that alarms on 13 of the 21 healthy people over 80 is no use. It would need its own cut-off for that age, set on far more people than this.
+
+**What to keep in mind.**
+
+- Twelve patients is very few.
+- They are still about four years older than the healthy group they are compared with (89 against 84), and had less schooling.
+- I had already seen how each measurement differed between the groups before I built this model, so it was not a blind test. I chose time and pressure because both studies have them, before seeing any score.
+- It tests a small model, not the 25-task one.
+
 ## 4. Shapes, pressure and everything beyond time
 
 Each kind of measurement was given its own model.
@@ -187,11 +212,10 @@ There are three reasons to doubt any 95% claim here, including mine if I ever ma
 | Dataset | Who | Why it matters | Access |
 |---|---|---|---|
 | DARWIN raw pen paths | the same 174 people | true speed and shake along every stroke. Papers use them, but I found no public download | ask the DARWIN team |
-| [Tablet and smartpen data from Milan](https://zenodo.org/records/19498305) | healthy people and people with dementia | a second group, free to download. I have not opened the file yet, so I do not know how many people or which diagnoses | free, CC BY 4.0 |
 | [Johns Hopkins](https://arxiv.org/abs/2409.08303) | 21 Alzheimer's, 35 Parkinson's, 15 people with diseases that mimic Parkinson's, 42 healthy | **several diseases on the same tablet**, which is what this project needs most | not public yet |
 | PaHaW | 37 Parkinson's, 38 healthy | words and sentences on a tablet | on request |
 | NHATS clock drawings | tens of thousands of drawings from older Americans | the only realistic route to more than 1,000 people | free after registering |
 
-None of these has been used here yet. What would settle Alzheimer's against Parkinson's is **one study that recorded both diseases on the same tablet, with ages**.
+None of these has been used here yet. The Milan data, which used to be on this list, is now in section 3b. What would settle Alzheimer's against Parkinson's is **one study that recorded both diseases on the same tablet, with ages**.
 
 **Corrections.** An earlier version of this page called wobble the best lead for telling the two diseases apart. Section 3 shows it is not. An earlier version also listed [Smits 2014](https://doi.org/10.1371/journal.pone.0097614) as a free download of raw pen paths. It is not. The [public file](https://plos.figshare.com/articles/dataset/_Standardized_Handwriting_to_Assess_Bradykinesia_Micrographia_and_Tremor_in_Parkinson_s_Disease_/1034789) holds three supplementary figures and a methods document, with no recordings. The [18-measurement files on Zenodo](https://zenodo.org/records/18413419) looked like they might hold pen paths, but the folders are named as datasets and model results.
