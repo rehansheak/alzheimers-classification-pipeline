@@ -33,7 +33,7 @@ It is a student research project. It is not a clinical tool and must not be used
 
 ## But what if someone is just a slow writer?
 
-Older people, people with sore hands and people with Parkinson's all write slowly too. So I built a second model that **cannot see how fast someone writes**. It rescales every person to their own tempo and looks only at the pattern that is left: which tasks cost them extra time, how big they write, how hard they press.
+Older people, people with sore hands and people with Parkinson's all write slowly too. So there is a second model that **cannot see how fast someone writes**. It rescales every person to their own tempo and looks only at the pattern that is left: which tasks cost them extra time, how big they write, how hard they press.
 
 ![Three models tested at equal speed and on altered healthy writers](results/lookalikes.png)
 
@@ -111,6 +111,12 @@ Others have found that timing matters in DARWIN, and several 2026 papers use str
 - The patients are older than the healthy people. The same-age test above deals with that, but it leaves only 53 pairs.
 - Slowness has many causes, such as arthritis, poor eyesight, medication or being unfamiliar with a tablet. The speed-free model helps with this, but Parkinson's patients are still easily confused with Alzheimer's patients.
 - Model settings were fixed after a first look at the data, so small differences between models mean little.
+
+## How I worked on this
+
+I chose the question and set the direction. I wanted to separate Alzheimer's from the other reasons people write slowly, look at shape and not only speed, and judge every part of the writing together. That last idea became the six-way vote, which took accuracy from 88% to 90% and cut false alarms from 10% to 7%. I also pushed on what the model gets wrong: slow writers, older people, and people who write large.
+
+Claude, an AI model, was my coding partner. It wrote the code, ran the tests and suggested several of the methods, including the stopwatch baseline and the same-age test.
 
 ## Run it
 
